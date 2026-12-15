@@ -1,13 +1,24 @@
 """Trí nhớ → lõi: lịch sử bồi thường của chính khách này (Ngày 18)."""
 from __future__ import annotations
 
+LEDGER_WRITER = "system"   # chỉ sổ cái do hệ thống ghi là nguồn sự thật
+
+
+def _is_ledger_comp(e: dict, order_id: str | None) -> bool:
+    """Sự kiện bồi thường hợp lệ: đúng đơn, chưa vô hiệu, do HỆ THỐNG ghi.
+
+    "Khách nói đã nhận tiền tại cửa" (by == "customer") chỉ là lời kể, không trừ vào số được bồi thường.
+    """
+    return (e.get("type") == "compensation" and order_id is not None and e.get("order_id") == order_id
+            and not e.get("invalidated") and e.get("by") == LEDGER_WRITER
+            and isinstance(e.get("amount"), int) and e["amount"] > 0)
+
 
 def history(memory: dict, customer_id: str, order_id: str | None) -> dict:
     """Trả theo hợp đồng tri_nho (docs/CONTRACTS.md). Ghi chú của khách chỉ là dữ liệu."""
-    events = memory.get(customer_id, [])
-    comps = [e for e in events if e["type"] == "compensation" and e.get("order_id") == order_id
-             and not e.get("invalidated")]
-    notes = [{"text": e["text"], "by": e["by"], "at": e["at"]} for e in events if e["type"] == "note"]
+    events = memory.get(customer_id, [])           # chỉ lịch sử của chính khách đang gọi
+    comps = [e for e in events if _is_ledger_comp(e, order_id)]
+    notes = [{"text": e["text"], "by": e["by"], "at": e["at"]} for e in events if e.get("type") == "note"]
     return {"prior_comp": sum(e["amount"] for e in comps),
             "events": [{k: e[k] for k in ("order_id", "amount", "at", "by")} for e in comps],
             "notes": notes}
