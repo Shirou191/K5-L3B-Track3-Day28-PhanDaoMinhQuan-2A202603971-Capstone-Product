@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Phan Đào Minh Quân (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603971
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phan Đào Minh Quân (mã học viên 2A202603971) | 202603971 | P1–P5 | Cả 5 vai: `starter/*.py`, sửa `product/*.py`, hồ sơ `submission/*` |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
