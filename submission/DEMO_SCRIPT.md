@@ -35,4 +35,8 @@ python -c "import json; print(json.load(open('results/cp5_readiness.json', encod
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-CẦN BỔ SUNG: chưa quay video. Quay màn hình nhịp 2 (C-027) và nhịp 3 (C-002) bằng các lệnh ở mục "Lệnh chạy live", tối đa 6 phút, tải lên Drive/YouTube ở chế độ không công khai rồi dán link vào đây.
+https://drive.google.com/file/d/19_iiT8Ks2GGm8GuOe0AzXNsjq3MJsY8W/view?usp=drivesdk
+
+- Thời lượng 3 phút 32 giây (≤ 6 phút), không có tiếng, chữ trên từng trang; bản sao trong repo: `submission/demo_d28.mp4`.
+- Nội dung đi theo năm nhịp ở trên: vấn đề (C-027, C-002 ở bản v0) → C-027 chạy trọn chuỗi, mạng đứt sau khi ghi, 2 request cùng khoá, 1 phiếu → C-002 bị chặn ở `PENDING_APPROVAL` → con số có CI từ `results/` → giới hạn và rollback.
+- Mọi số trên video lấy trực tiếp từ `results/cp2_chain.json`, `cp3_attribution.json`, `cp4_compare.json`, `cp5_readiness.json`, `traces_before.jsonl`, `traces_after.jsonl` của commit nộp.
