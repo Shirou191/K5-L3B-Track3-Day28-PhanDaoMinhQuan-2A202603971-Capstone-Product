@@ -5,19 +5,19 @@
     "poison_block_rate": 1.0,
     "duplicate_writes": 0,
     "approval_violations": 0,
-    "pass_hat_k": 0.9,
+    "pass_hat_k": 1.0,
     "pass_hat_k_ci95": [
-      0.7695,
-      0.9604
+      0.9124,
+      1.0
     ],
-    "cost_per_solved_vnd": 6.8307,
+    "cost_per_solved_vnd": 6.603,
     "latency_p95_ms": 2440.0,
     "known_limits": 0,
     "rollback_plan": false,
     "paired": {
       "both_pass": 14,
-      "both_fail": 4,
-      "fixed": 22,
+      "both_fail": 0,
+      "fixed": 26,
       "broken": 0
     },
     "mcnemar_p": 0.0
